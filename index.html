@@ -5,28 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Login – animeret</title>
 <style>
+  @font-face { font-family: "If Sans"; font-weight: 400; src: url(fonts/IfSans-Regular.woff2) format("woff2"), url(fonts/IfSans-Regular.woff) format("woff"); font-display: swap; }
+  @font-face { font-family: "If Sans"; font-weight: 500; src: url(fonts/IfSans-Medium.woff2) format("woff2"), url(fonts/IfSans-Medium.woff) format("woff"); font-display: swap; }
   :root { --slide: 5s; --fade: 1.2s; }
   * { box-sizing: border-box; margin: 0; }
-  body { min-height: 100vh; display: grid; place-items: center; background: #2b2b2b; font-family: "If Sans Variable", "Helvetica Neue", Arial, sans-serif; }
+  body { min-height: 100vh; display: grid; place-items: center; background: #2b2b2b; font-family: "If Sans", "Helvetica Neue", Arial, sans-serif; }
   .phone { position: relative; width: 393px; height: 852px; overflow: hidden; background: #331e11; color: #fff; border-radius: 24px; }
-  .slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1); }
-  .slide.active { animation: show var(--fade) ease-in-out forwards, zoom 7s linear forwards; }
-  @keyframes show { from { opacity: 0; } to { opacity: 1; } }
+  .slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; filter: blur(14px); transform: scale(1); transition: opacity var(--fade) ease-in-out, filter var(--fade) ease-in-out; }
+  .slide.active { opacity: 1; filter: blur(0); }
+  .slide.active, .slide.leaving { animation: zoom 7s linear forwards; }
+  .phone.paused .slide { animation-play-state: paused; }
   @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
-  .content { position: absolute; left: 20px; right: 20px; bottom: 176px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
-  h1 { font-size: 30px; line-height: 40px; font-weight: 500; white-space: nowrap; }
+  .phone::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(0,0,0,.9) 0%, rgba(0,0,0,.82) 35%, rgba(0,0,0,.55) 52%, rgba(0,0,0,0) 72%); }
+  .content, .actions, .pause { z-index: 1; }
+  .content { position: absolute; left: 30px; right: 30px; bottom: 172px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
+  h1 { font-size: 32px; line-height: 40px; font-weight: 500; }
   .logo { width: 56px; height: 56px; }
-  p.sub { font-size: 20px; line-height: 28px; margin-top: 8px; }
+  p.sub { font-size: 20px; line-height: 28px; font-weight: 400; margin: 8px auto 0; max-width: 266px; }
   .actions { position: absolute; left: 16px; right: 16px; bottom: 40px; display: flex; flex-direction: column; gap: 16px; text-align: center; }
-  button { height: 56px; border: 0; border-radius: 12px; background: #0054f0; color: #fff; font: 500 16px inherit; font-family: inherit; cursor: pointer; }
+  .pause { min-width: 0; min-height: 0; position: absolute; top: 56px; right: 16px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.6); z-index: 2; }
+  .pause svg { width: 20px; height: 20px; fill: #fff; }
+  .pause .i-play { display: none; }
+  .phone.paused .pause .i-play { display: block; }
+  .phone.paused .pause .i-pause { display: none; }
+  button { min-height: 56px; min-width: 120px; padding: 16px 32px 16px 24px; border: 0; border-radius: 12px; background: #0054f0; color: #faf9f7; font-family: inherit; font-size: 16px; line-height: 18px; font-weight: 500; letter-spacing: 0; cursor: pointer; }
   button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  .terms { font-size: 14px; line-height: 20px; color: #f6f3f0; }
+  .terms { font-size: 14px; line-height: 20px; font-weight: 400; color: #f6f3f0; }
   .terms a { color: inherit; }
   .rise { opacity: 0; transform: translateY(16px); animation: rise .7s ease-out forwards; }
   .d1 { animation-delay: .2s; } .d2 { animation-delay: .4s; } .d3 { animation-delay: .6s; } .d4 { animation-delay: .8s; }
   @keyframes rise { to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) {
-    .slide.active { animation: none; opacity: 1; }
+    .slide, .slide.active, .slide.leaving { animation: none; transition: none; }
     .rise { animation: none; opacity: 1; transform: none; }
   }
 </style>
@@ -36,6 +46,11 @@
   <div class="slide active" data-src="image219.png" role="img" aria-label="Smilende kvinde i vinden"></div>
   <div class="slide" data-src="image218.png" role="img" aria-label="Hængekøje ved et sommerhus"></div>
   <div class="slide" data-src="image220.png" role="img" aria-label="Elbil der lades"></div>
+
+  <button type="button" class="pause" aria-label="Sæt animation på pause" aria-pressed="false">
+    <svg class="i-pause" aria-hidden="true" viewBox="0 0 20 20"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></svg>
+    <svg class="i-play" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3.5v13l11-6.5z"/></svg>
+  </button>
 
   <section class="content">
     <svg class="logo rise d1" aria-hidden="true" viewBox="8 8.5 44 43" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -57,22 +72,39 @@
 
 <script>
   // Billederne ligger lokalt i samme mappe som filen.
+  const phone = document.querySelector('.phone');
+  const btn = document.querySelector('.pause');
   const slides = [...document.querySelectorAll('.slide')];
   slides.forEach(s => s.style.backgroundImage = `url(${s.dataset.src})`);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const slideMs = 5000;
-  let i = 0;
-  if (!reduce) setInterval(() => {
+  const slideMs = 5000, fadeMs = 1200;
+  let i = 0, paused = reduce, timer;
+
+  function setPaused(p) {
+    paused = p;
+    phone.classList.toggle('paused', p);
+    btn.setAttribute('aria-pressed', p);
+    btn.setAttribute('aria-label', p ? 'Afspil animation' : 'Sæt animation på pause');
+    clearTimeout(timer);
+    if (!p) timer = setTimeout(next, slideMs);
+  }
+
+  function next() {
     const prev = slides[i];
     i = (i + 1) % slides.length;
-    const next = slides[i];
+    const cur = slides[i];
     prev.classList.remove('active');
-    prev.style.opacity = 1;
-    next.style.opacity = 0;
-    next.classList.add('active');
-    requestAnimationFrame(() => { prev.style.transition = 'opacity 1.2s ease-in-out'; prev.style.opacity = 0; });
-    setTimeout(() => { prev.style.transition = ''; prev.style.opacity = ''; }, 1300);
-  }, slideMs);
+    prev.classList.add('leaving'); // beholder zoom mens den toner ud
+    cur.classList.remove('leaving');
+    void cur.offsetWidth;
+    cur.classList.add('active');
+    // zoom nulstilles først når billedet er helt usynligt
+    setTimeout(() => prev.classList.remove('leaving'), fadeMs + 50);
+    timer = setTimeout(next, slideMs);
+  }
+
+  btn.addEventListener('click', () => setPaused(!paused));
+  setPaused(paused);
 </script>
 </body>
 </html>
