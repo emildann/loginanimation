@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login – animeret</title>
+<style>
+  :root { --slide: 5s; --fade: 1.2s; }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; display: grid; place-items: center; background: #2b2b2b; font-family: "If Sans Variable", "Helvetica Neue", Arial, sans-serif; }
+  .phone { position: relative; width: 393px; height: 852px; overflow: hidden; background: #331e11; color: #fff; border-radius: 24px; }
+  .slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1); }
+  .slide.active { animation: show var(--fade) ease-in-out forwards, zoom 7s linear forwards; }
+  @keyframes show { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+  .content { position: absolute; left: 20px; right: 20px; bottom: 176px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  h1 { font-size: 30px; line-height: 40px; font-weight: 500; white-space: nowrap; }
+  .logo { width: 56px; height: 56px; }
+  p.sub { font-size: 20px; line-height: 28px; margin-top: 8px; }
+  .actions { position: absolute; left: 16px; right: 16px; bottom: 40px; display: flex; flex-direction: column; gap: 16px; text-align: center; }
+  button { height: 56px; border: 0; border-radius: 12px; background: #0054f0; color: #fff; font: 500 16px inherit; font-family: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .terms { font-size: 14px; line-height: 20px; color: #f6f3f0; }
+  .terms a { color: inherit; }
+  .rise { opacity: 0; transform: translateY(16px); animation: rise .7s ease-out forwards; }
+  .d1 { animation-delay: .2s; } .d2 { animation-delay: .4s; } .d3 { animation-delay: .6s; } .d4 { animation-delay: .8s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .slide.active { animation: none; opacity: 1; }
+    .rise { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<main class="phone">
+  <div class="slide active" data-src="image219.png" role="img" aria-label="Smilende kvinde i vinden"></div>
+  <div class="slide" data-src="image218.png" role="img" aria-label="Hængekøje ved et sommerhus"></div>
+  <div class="slide" data-src="image220.png" role="img" aria-label="Elbil der lades"></div>
+
+  <section class="content">
+    <svg class="logo rise d1" aria-hidden="true" viewBox="8 8.5 44 43" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M52.0142 29.9934C52.0142 41.857 42.1557 51.4866 30.0073 51.4866C17.8588 51.4866 8.00037 41.857 8.00037 29.9934C8.00037 18.1297 17.8588 8.50012 30.0073 8.50012C42.1557 8.50012 52.0142 18.1297 52.0142 29.9934Z" fill="#0054F0"/>
+      <path d="M27.1739 24.1781C27.1351 24.2936 27.2127 24.4092 27.3292 24.4092L29.1922 24.3706C29.1922 24.3706 26.6693 34.3854 26.1648 36.4269C25.5438 38.9691 24.4958 41.5498 23.7584 42.4743C23.0985 43.2832 22.6716 43.5528 22.2058 43.5528C21.5848 43.5528 21.2743 43.0906 21.0803 42.3587C20.9638 41.8195 20.6145 41.0876 19.8383 41.0876C19.0232 41.0876 17.9364 41.9735 17.9364 43.0906C17.9364 44.5543 20.4205 44.9009 21.2355 44.9009C22.8657 44.9009 25.0004 43.8609 26.3976 42.2432C28.2218 40.2017 29.231 37.6595 30.1625 34.0773L32.4525 24.3321L34.8589 24.3706C35.0529 24.3706 35.1305 24.2166 35.1694 24.1395L35.4799 23.2536C35.5187 23.1381 35.441 23.0225 35.3246 23.0225H32.8406C33.4228 20.9425 34.3155 17.8996 36.0232 16.2433C36.1785 16.0892 36.6054 15.7425 36.9936 15.7425C37.6534 15.7425 37.8474 16.1277 38.1579 16.744C38.4296 17.3603 38.3908 18.4003 39.3223 18.4003C40.4091 18.4003 41.2242 17.2062 41.2242 16.3973C41.2242 15.2803 39.2835 14.5485 37.6922 14.5485C35.868 14.5485 34.0826 15.3188 32.8018 16.5899C30.9776 18.4388 30.1237 21.1736 29.5415 23.061L27.6785 23.0225C27.562 23.0225 27.4456 23.1381 27.4068 23.2151L27.1739 24.1781ZM36.8383 34.3469C36.7995 34.8476 36.5278 36.1958 35.0141 36.1958C34.1214 36.1958 33.4616 35.618 33.5392 34.578C33.578 33.538 34.3155 32.6906 35.3634 32.6521C36.0621 32.6906 36.9159 33.1528 36.8383 34.3469ZM42.2333 34.3469C42.1945 34.8476 41.9228 36.1958 40.4091 36.1958C39.5164 36.1958 38.8566 35.618 38.9342 34.578C38.973 33.538 39.7105 32.6906 40.7584 32.6521C41.4182 32.6906 42.2721 33.1528 42.2333 34.3469ZM47.5895 34.3469C47.5507 34.8476 47.279 36.1958 45.7653 36.1958C44.8726 36.1958 44.2128 35.618 44.2904 34.578C44.3292 33.538 45.0666 32.6906 46.1146 32.6521C46.8132 32.6906 47.6283 33.1528 47.5895 34.3469ZM24.4958 16.3203C23.3702 16.3588 22.594 17.2447 22.5164 18.3618C22.4387 19.4403 23.0985 20.0566 24.0689 20.0566C25.699 20.0566 26.0483 18.5929 26.0483 18.0536C26.126 16.821 25.2721 16.3203 24.4958 16.3203Z" fill="white"/>
+      <path d="M21.8183 30.6096L23.526 26.4882C23.8753 25.6793 24.3023 24.6008 24.3023 23.8689C24.3023 22.9445 23.6037 22.7134 23.0991 22.7134C20.7703 22.7134 18.2863 25.4097 17.3548 26.4882C17.2772 26.5652 17.2383 26.7193 17.3936 26.8348L17.8205 27.2585C17.8982 27.3356 18.0534 27.3356 18.131 27.22C18.131 27.22 19.2566 25.9874 19.6836 25.6793C19.8 25.6023 19.9552 25.4867 20.0717 25.4867C20.2269 25.4867 20.3046 25.7178 20.3046 25.8334C20.3046 26.2186 19.9164 27.143 19.7224 27.6052L17.937 32.1119C17.316 33.6141 17.0055 34.423 17.0055 35.0778C17.0055 35.8481 17.4324 36.4644 18.5192 36.4644C21.0032 36.4644 24.1082 32.7667 24.1082 32.7667C24.2247 32.6126 24.1858 32.497 24.1082 32.42L23.6425 31.9963C23.5648 31.9193 23.4096 31.8808 23.2932 31.9963C23.2932 31.9963 21.6242 33.8452 21.042 33.8452C20.7703 33.8452 20.8091 33.537 20.8091 33.4985C20.8091 33.2289 20.9644 32.7282 21.0808 32.497L21.8183 30.6096Z" fill="white"/>
+    </svg>
+    <div>
+      <h1 class="rise d2">Welcome to your If app</h1>
+      <p class="sub rise d3">Everything you need for your insurance all in one place.</p>
+    </div>
+  </section>
+
+  <section class="actions rise d4">
+    <button type="button">Login with BankID</button>
+    <p class="terms">By logging in you agree to <a href="#">Terms of use</a> and <a href="#">Privacy policy</a>.</p>
+  </section>
+</main>
+
+<script>
+  // Billederne ligger lokalt i samme mappe som filen.
+  const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach(s => s.style.backgroundImage = `url(${s.dataset.src})`);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slideMs = 5000;
+  let i = 0;
+  if (!reduce) setInterval(() => {
+    const prev = slides[i];
+    i = (i + 1) % slides.length;
+    const next = slides[i];
+    prev.classList.remove('active');
+    prev.style.opacity = 1;
+    next.style.opacity = 0;
+    next.classList.add('active');
+    requestAnimationFrame(() => { prev.style.transition = 'opacity 1.2s ease-in-out'; prev.style.opacity = 0; });
+    setTimeout(() => { prev.style.transition = ''; prev.style.opacity = ''; }, 1300);
+  }, slideMs);
+</script>
+</body>
+</html>
