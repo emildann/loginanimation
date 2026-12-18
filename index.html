@@ -17,14 +17,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,
 <style>
 .stage{display:grid;justify-items:center;gap:14px;padding:16px}
 .fit{position:relative}
-.phone{position:absolute;left:0;top:0;width:393px;height:852px;transform-origin:0 0;border-radius:44px;overflow:hidden;background:rgb(var(--brown));box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+.phone{position:absolute;left:0;top:0;width:393px;height:852px;transform-origin:0 0;border-radius:44px;overflow:hidden;background:#f6f3f0;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
 .slides,.slide,.scrim,.splash{position:absolute;inset:0}
 .slide{background-size:cover;background-position:center;opacity:0;will-change:transform,filter,opacity;transform-origin:50% 40%}
 .scrim{background:linear-gradient(to bottom,rgba(var(--brown),0) 35%,rgba(var(--brown),.7) 55%,rgba(var(--brown),.85) 100%)}
-.splash{background:rgb(var(--brown))}
-.status{position:absolute;top:13px;left:36px;right:28px;display:flex;justify-content:space-between;font-weight:600;font-size:17px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
-.status i{display:inline-block;width:25px;height:12px;border:1.5px solid #fff;border-radius:4px;position:relative;top:2px}
-.status i::after{content:"";position:absolute;inset:1.5px;right:5px;background:#fff;border-radius:1.5px}
+.splash{background:#f6f3f0}
+.status{position:absolute;top:13px;left:36px;right:28px;display:flex;justify-content:space-between;font-weight:600;font-size:17px;color:rgb(var(--brown))}
+.status i{display:inline-block;width:25px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative;top:2px}
+.status i::after{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1.5px}
 .copy{position:absolute;left:24px;right:24px;bottom:172px;text-align:center}
 .copy img{width:56px;height:56px;display:block;margin:0 auto 32px;position:relative;z-index:2}
 .copy h1{margin:0;font-size:32px;line-height:40px;font-weight:500;color:#fff;letter-spacing:-.6px;text-wrap:balance}
@@ -52,7 +52,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,
       </div>
       <div class="scrim"></div>
       <div class="splash" id="splash"></div>
-      <div class="status"><span>19:02</span><i></i></div>
+      <div class="status" id="status"><span>19:02</span><i></i></div>
       <button class="pp in" id="toggle" type="button" aria-pressed="false" aria-label="Pause slideshow">
         <span>
           <svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1.5" width="3.5" height="13" rx="1.2"/><rect x="9.5" y="1.5" width="3.5" height="13" rx="1.2"/></svg>
@@ -77,12 +77,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,
 </div>
 <script>
 {
-  const SPLASH = 1200, INTRO = 1000, HOLD = 5000, FADE = 1600, ZOOM = 1.1, BLUR = 18;
+  const SPLASH = 1200, INTRO = 1200, HOLD = 5000, FADE = 1600, ZOOM = 1.1, BLUR = 18;
   const LIFE = HOLD + FADE * 2;
   const ease = 'cubic-bezier(.65,0,.25,1)';
   const slides = [...document.querySelectorAll('.slide')];
   const phone = document.getElementById('phone'), fit = document.getElementById('fit');
-  const toggle = document.getElementById('toggle'), splash = document.getElementById('splash'), logo = document.getElementById('logo');
+  const toggle = document.getElementById('toggle'), splash = document.getElementById('splash'), status = document.getElementById('status'), logo = document.getElementById('logo');
   const ins = [...document.querySelectorAll('.in')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -121,19 +121,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,
 
   const intro = () => {
     if (reduce) {
-      setTimeout(() => { splash.style.opacity = 0; ins.forEach(e => e.style.opacity = 1); play(0); timer = setTimeout(next, HOLD); }, SPLASH);
+      setTimeout(() => { splash.style.opacity = 0; status.style.color = '#fff'; ins.forEach(e => e.style.opacity = 1); play(0); timer = setTimeout(next, HOLD); }, SPLASH);
       return;
     }
     const dy = toSplash();
     logo.style.transform = `translateY(${dy}px)`;
     setTimeout(() => {
       logo.animate([{ transform: `translateY(${dy}px)` }, { transform: 'translateY(0)' }], { duration: INTRO, easing: ease, fill: 'forwards' });
-      splash.animate([{ opacity: 1 }, { opacity: 0 }], { duration: INTRO, easing: 'ease-out', fill: 'forwards' });
+      splash.animate([{ opacity: 1, backdropFilter: 'blur(0px)' }, { opacity: 0 }], { duration: INTRO * 1.3, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+      status.animate([{ color: 'rgb(51,30,17)', textShadow: '0 1px 3px rgba(0,0,0,0)' }, { color: '#fff', textShadow: '0 1px 3px rgba(0,0,0,.35)' }], { duration: INTRO, delay: INTRO * .3, easing: 'ease-in-out', fill: 'forwards' });
       play(0); // first photo arrives through the same blur used between photos
       timer = setTimeout(next, remaining());
       ins.forEach((e, k) => e.animate(
         [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 600, delay: INTRO * .55 + k * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }));
+        { duration: 600, delay: INTRO * .9 + k * 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }));
     }, SPLASH);
   };
   intro();
